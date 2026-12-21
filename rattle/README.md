@@ -52,6 +52,8 @@ build/bank
 
 ## Building from source
 
+Before starting the bootstrap, optionally run `python3 tools/build-doctor/check.py` to check documented prerequisites and resource recommendations. See [the preflight guide](tools/build-doctor/README.md) for details.
+
 Bootstrapping the compiler takes four to six hours on 12 cores with 32 GiB of memory. You will need [rustup](https://rustup.rs), network access, Bash 4.4 or later, the GNU command line tools (coreutils 8.31 or later), and the x86 model in `../x86-model`. Then run:
 
 ```sh
