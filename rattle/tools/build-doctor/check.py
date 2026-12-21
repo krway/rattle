@@ -179,7 +179,8 @@ def inspect(mode, rattle_root, disk_path):
         checks.append(Check("Coreutils", "OK" if coreutils_ok(coreutils) else "FAIL",
                             coreutils.splitlines()[0] if coreutils_ok(coreutils) else
                             "GNU coreutils 8.31 or later required"))
-        for name in ("realpath", "sha256sum", "nproc", "install", "find", "awk", "sed"):
+        # Bootstrap compares stages 4 and 5 before installing the compiler.
+        for name in ("realpath", "sha256sum", "nproc", "install", "find", "awk", "sed", "diff"):
             checks.append(command_check(name))
         antt = rattle_root.parent / "antt/Cargo.toml"
         model = rattle_root / os.environ.get("X86_MODEL", "../x86-model")

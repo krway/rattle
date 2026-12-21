@@ -94,6 +94,23 @@ class BuildDoctorTests(unittest.TestCase):
         with patch.object(check.shutil, "which", return_value=None):
             self.assertEqual(check.command_check("cargo").status, "FAIL")
 
+
+    def test_missing_diff_fails_bootstrap_preflight(self):
+        def which(name):
+            return None if name == "diff" else f"/tools/{name}"
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(check.shutil, "which", side_effect=which), \
+                 patch.object(check, "version_output", return_value=""), \
+                 patch.object(check, "memory_capacity", return_value=(None, None)), \
+                 patch.object(check, "read_text", return_value=""):
+                checks = check.inspect("bootstrap", root / "rattle", root)
+
+        results = {result.name: result for result in checks}
+        self.assertIn("diff", results)
+        self.assertEqual(results["diff"].status, "FAIL")
+
     def test_version_check_does_not_require_executable(self):
         self.assertEqual(check.version_output(["/nonexistent-build-doctor-binary"]), "")
 
